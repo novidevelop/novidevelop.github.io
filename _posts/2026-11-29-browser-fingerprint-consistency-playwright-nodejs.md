@@ -14,7 +14,7 @@ Overriding a `User-Agent` header in Playwright takes one option, yet plenty of s
 This developer guide implements a dependency-light **Node.js ES module** probe and cross-layer auditor using Playwright and `https://tls.peet.ws/api/all`, verifies it on a real headless Chrome 158 baseline versus a spoofed Firefox 140 page, and shows how to wire `--fail-on-warn` into GitHub Actions.
 
 <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1.5em 0;">
-  <iframe src="https://www.youtube-nocookie.com/embed/MvDuRhZymA8?rel=0" title="Browser Fingerprint Consistency: Audit TLS, HTTP/2 and JS Signals with Playwright" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+  <iframe src="https://www.youtube.com/embed/MvDuRhZymA8?rel=0" title="Browser Fingerprint Consistency: Audit TLS, HTTP/2 and JS Signals with Playwright" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
 </div>
 
 ## Setup
