@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Auditing Browser Fingerprint Consistency in Node.js with Playwright and CI Gates"
-date: 2026-11-29 08:15:00 +0700
+date: 2026-11-29 02:15:00 +0700
 permalink: /web-scraping/browser-fingerprint-consistency-playwright-nodejs/
 categories: [Web Scraping, Developer Guides, Node.js]
 tags: [Playwright, Node.js, Browser Fingerprinting, JA4, HTTP/2, Client Hints, CI, Apify]
