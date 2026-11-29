@@ -21,7 +21,7 @@ Server mode is Apify's Standby feature, also called Server Actor. The actor keep
 
 Because results only come back in the response, nothing is stored on Apify. If you need the data again tomorrow, save it on your side.
 
-Apify gives each server-mode request about 5 minutes (300 seconds) to finish, so this actor caps one request at 100 items. For bigger jobs, many URLs at once, or `customMapFunction`, use the normal input run. That path still writes to a dataset and hasn't changed. Our [previous post on Server Actors vs run-sync](/apify/server-actors-vs-run-sync-tiktok-x-agent/) covers calling the batch side from code.
+Apify gives each server-mode request about 5 minutes (300 seconds) to finish, so this actor caps one request at 100 items. You can page through a longer list with a cursor (see [Paging](#paging)). For many URLs at once or `customMapFunction`, use the normal input run. That path still writes to a dataset and hasn't changed. Our [previous post on Server Actors vs run-sync](/apify/server-actors-vs-run-sync-tiktok-x-agent/) covers calling the batch side from code.
 
 The first request after a quiet period may take longer while Apify starts a container. The container then stays warm for about 300 seconds of idle time.
 
@@ -44,12 +44,12 @@ Optional parameters:
 
 | Parameter | Values | Default |
 |---|---|---|
-| `limit` | 1 to 100 | 20 |
+| `limit` | 1 to 100 per request | 20 |
 | `location` | 2-letter country code. IR, AQ, KP and TD are not supported | `US` |
 | `sortType` | `DEFAULT`, `RELEVANCE`, `MOST_LIKED`, `MOST_RECENT` (search and hashtag only) | |
 | `dateRange` | `DEFAULT`, `ALL_TIME`, `YESTERDAY`, `WEEK`, `MONTH`, `THREE_MONTH`, `SIX_MONTH` (search and hashtag only) | |
 
-A 200 response is a JSON array of video objects, the same objects a batch run pushes to its dataset.
+A 200 response is a JSON array of video objects, the same objects a batch run pushes to its dataset. With `paging=true` it's an object with `items` and `meta` instead.
 
 Errors:
 
@@ -220,12 +220,54 @@ Some things to add before you ship it:
 
 As an agent tool, the same `getVideos` function needs two arguments, `url` or `keyword`, and a description along the lines of "Get TikTok videos for any TikTok link (video, profile, hashtag, sound, search) or a search keyword". Cap `limit` in the tool schema so the model can't ask for 100 videos to answer a simple question.
 
+## Paging
+
+Add `paging=true` to the first request to get `{ items, meta }` instead of an array, then send `meta.nextCursor` back as `cursor`:
+
+```
+GET /videos?url=https://www.tiktok.com/@gordonramsayofficial&limit=20&paging=true
+GET /videos?cursor=<nextCursor>&limit=20
+```
+
+```json
+{ "items": [], "meta": { "count": 20, "hasMore": true, "nextCursor": "q1x...", "partial": false, "chargeLimitReached": false } }
+```
+
+- Stop when `hasMore` is `false`. The cursor already holds the query, so send only `cursor` and `limit`. A different `url`, `keyword`, `location`, `sortType` or `dateRange` gets a 400.
+- `nextCursor` is encrypted, works only for your account and expires after 24 hours.
+- Profiles, hashtags, music, place pages and searches page. A single video, or the home/trending page, returns one page.
+- `partial: true` means a later page failed. The items are complete up to that point, and `nextCursor` retries from there.
+
+A small loop in Node 18+:
+
+```js
+const BASE = 'https://novi--tiktok-scraper-ultimate.apify.actor';
+const TOKEN = process.env.APIFY_TOKEN;
+
+export async function* pages(params) {
+  let query = { ...params, paging: 'true' };
+  for (;;) {
+    const res = await fetch(`${BASE}/videos?${new URLSearchParams(query)}`, {
+      headers: { Authorization: `Bearer ${TOKEN}` },
+      signal: AbortSignal.timeout(300_000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+    const { items, meta } = await res.json();
+    yield items;
+    if (!meta.hasMore || meta.chargeLimitReached) return;
+    query = { cursor: meta.nextCursor, limit: params.limit };
+  }
+}
+```
+
+I ran this against the live Actor with a keyword and `limit: 3`, two pages. TikTok changes search results between calls, so items can repeat across pages. Every returned item is charged, so deduplicate on `aweme_id`.
+
 ## When to use a normal run instead
 
-Server mode covers one URL or keyword and up to 100 items per request. Switch to the standard input run when you need:
+Server mode covers one URL or keyword per request, up to 100 items per page. Switch to the standard input run when you need:
 
 - many URLs in one job
-- more than 100 items
+- thousands of items in one go
 - `customMapFunction`
 - results stored in a dataset, or a scheduled job nobody is waiting on
 
