@@ -21,7 +21,7 @@ Server mode is Apify's Standby feature, also called Server Actor. The actor keep
 
 The data only exists in that response. Nothing is saved to a dataset, so store what you need on your side.
 
-Apify limits a server-mode request to about 5 minutes (300 seconds), so this actor returns at most 100 videos per call. If you're scraping many profiles or need more than 100 videos from one, use the normal input run. It still writes to a dataset and works as it always did. We covered calling batch actors from code in [Server Actors vs run-sync](/apify/server-actors-vs-run-sync-tiktok-x-agent/).
+Apify limits a server-mode request to about 5 minutes (300 seconds), so this actor returns at most 100 videos per call. To go further back on one creator, page through the videos with a cursor (see [Paging](#paging)). If you're scraping many profiles, use the normal input run. It still writes to a dataset and works as it always did. We covered calling batch actors from code in [Server Actors vs run-sync](/apify/server-actors-vs-run-sync-tiktok-x-agent/).
 
 The first request after the server has been idle can be slow because Apify has to start a container. It then stays warm for about 300 seconds of idle time.
 
@@ -43,7 +43,7 @@ Pass exactly one way to identify the creator:
 
 And optionally `limit`, from 2 to 100, default 20. You get the creator's latest videos.
 
-A 200 response is a JSON array of video objects, the same TikTok "aweme" objects a batch run writes to its dataset. Useful fields include `aweme_id`, `desc`, `create_time`, `author.unique_id`, `author.nickname`, `statistics.play_count`, `statistics.digg_count`, `statistics.comment_count`, `statistics.share_count`, `video` and `music`.
+A 200 response is a JSON array of video objects (an object with `items` and `meta` when you page, see below), the same TikTok "aweme" objects a batch run writes to its dataset. Useful fields include `aweme_id`, `desc`, `create_time`, `author.unique_id`, `author.nickname`, `statistics.play_count`, `statistics.digg_count`, `statistics.comment_count`, `statistics.share_count`, `video` and `music`.
 
 Errors:
 
@@ -52,7 +52,7 @@ Errors:
 | 400 | `{ "error": ... }` or `{ "errors": [...] }` | Bad parameters, e.g. none or several of username/userId/url, or `limit` out of range |
 | 402 | | Your max charge limit is reached |
 | 404 | `{ "error": "User not found or could not be resolved." }` | No such creator, or the profile couldn't be resolved |
-| 502 | | Upstream fetch failed |
+| 502 | | The fetch failed this time. Retry once after a short pause |
 
 Billing is per returned video (`result-item`). Pricing varies by plan, so check the [Store page](https://apify.com/novi/tiktok-user-api?fpr=7hce1m).
 
@@ -132,6 +132,42 @@ What each failure means for your app:
 - 502 is worth one retry after a short pause.
 - A client timeout usually lines up with a cold start plus a large `limit`. Retry with a smaller limit.
 
+## Paging
+
+One request returns up to 100 videos. To go further back, add `paging=true`. The response is then an object instead of an array:
+
+```json
+{
+  "items": [ { "aweme_id": "...", "desc": "..." } ],
+  "meta": { "count": 50, "hasMore": true, "nextCursor": "1795121432000", "partial": false, "chargeLimitReached": false }
+}
+```
+
+Send `meta.nextCursor` back as `cursor`, with the same `username` (or `userId` / `url`), to get the next page. Stop when `hasMore` is `false`. `partial: true` means a page failed: the items are complete up to that point and `nextCursor` retries from there.
+
+```python
+def all_posts(username, page_size=50, max_videos=300):
+    params = {"username": username, "limit": page_size, "paging": "true"}
+    videos = []
+    while len(videos) < max_videos:
+        resp = requests.get(
+            POSTS_URL,
+            params=params,
+            headers={"Authorization": f"Bearer {APIFY_TOKEN}"},
+            timeout=300,
+        )
+        resp.raise_for_status()
+        page = resp.json()
+        videos.extend(page["items"])
+        meta = page["meta"]
+        if not meta["hasMore"] or meta["chargeLimitReached"]:
+            break
+        params = {"username": username, "limit": page_size, "cursor": meta["nextCursor"]}
+    return videos
+```
+
+Every page is charged per video like any other request, so set `max_videos` to what you actually need.
+
 ## Mini-project: did the creator post the sponsored video?
 
 A common job in influencer campaigns: you've paid creators to post with a campaign hashtag by a deadline, and someone checks each profile by hand. This script does the check from a list.
@@ -189,7 +225,7 @@ for handle, status, detail in report:
 
 A few things to watch:
 
-- `limit=30` covers creators who post several times a day. If a creator posts more often than that, a sponsored video from early in the campaign could fall outside the latest 30. Raise the limit for them (up to 100).
+- `limit=30` covers creators who post several times a day. If a creator posts more often than that, a sponsored video from early in the campaign could fall outside the latest 30. Raise the limit for them (up to 100), or use `all_posts` to page further back.
 - Hashtags in `desc` are plain text, so a case-insensitive substring check works. If you also need to match a sound, look at the `music` object.
 - Each video returned is charged, so don't use `limit=100` for every creator by default. Start small and raise it only where needed.
 - Run it from a scheduled job and save the report rows yourself. Server mode keeps no history.
@@ -198,6 +234,6 @@ The same `latest_posts` function also works as an agent tool: "Get the latest Ti
 
 ## When to use the batch run
 
-Server mode is built for one creator per request, up to 100 videos. Use the actor's normal input run when you have a long list of profiles, need more than 100 videos from a creator, or want results stored in a dataset. The batch side and its sync and async options are covered in [Server Actors vs run-sync: Wiring TikTok and X Scrapers into an AI Agent](/apify/server-actors-vs-run-sync-tiktok-x-agent/).
+Server mode is built for one creator per request, up to 100 videos per page. Use the actor's normal input run when you have a long list of profiles or want results stored in a dataset. The batch side and its sync and async options are covered in [Server Actors vs run-sync: Wiring TikTok and X Scrapers into an AI Agent](/apify/server-actors-vs-run-sync-tiktok-x-agent/).
 
 Pricing, the input schema and the Server tab are on the [TikTok Profile Videos API Store page](https://apify.com/novi/tiktok-user-api?fpr=7hce1m).
