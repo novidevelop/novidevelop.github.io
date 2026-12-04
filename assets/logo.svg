@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 90 36" fill="none" stroke="#1E1E23" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <title>NOVI</title>
+  <path d="M2 22V2l14 20V2"/>
+  <circle cx="34" cy="12" r="10"/>
+  <path stroke="#03C75A" d="M50 2l9 20 9-20"/>
+  <path d="M76 2v20"/>
+</svg>

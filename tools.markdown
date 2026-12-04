@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Scraping Tools
+nav_title: Tools
 permalink: /tools/
 ---
 

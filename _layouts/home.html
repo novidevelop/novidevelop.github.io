@@ -1,0 +1,47 @@
+---
+layout: base
+---
+<section class="hero">
+  <h1 class="hero__title">Web scraping tutorials for TikTok, X and YouTube data</h1>
+  <div class="hero__lead">{{ content }}</div>
+
+  <search class="post-search">
+    <form class="post-search__form" role="search" data-post-search>
+      <label class="visually-hidden" for="post-search-input">Search tutorials</label>
+      <input id="post-search-input" class="post-search__input" type="search" name="q"
+        placeholder="Search {{ site.posts.size }} tutorials" autocomplete="off" spellcheck="false">
+      <button class="post-search__button" type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21" />
+        </svg>
+      </button>
+    </form>
+    <ul class="topic-list" aria-label="Popular topics">
+      {%- assign topics = "TikTok|Twitter|YouTube|Python|Node.js|Apify|n8n" | split: "|" -%}
+      {%- for topic in topics %}
+      <li><button class="topic" type="button" data-topic="{{ topic }}" aria-pressed="false">{{ topic }}</button></li>
+      {%- endfor %}
+    </ul>
+  </search>
+</section>
+
+<section aria-labelledby="post-list-heading">
+  <div class="post-list__head">
+    <h2 id="post-list-heading" class="post-list__heading">Latest tutorials</h2>
+    <p class="post-list__count" data-post-count aria-live="polite"></p>
+  </div>
+  <ul class="post-list" data-post-list>
+    {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+    {%- for post in site.posts %}
+    <li data-search="{{ post.title | append: ' ' | append: post.description | append: ' ' | append: post.categories | downcase | escape }}">
+      <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
+      <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="post-list__empty" data-post-empty hidden>
+    No tutorials match that search.
+    <button class="link-button" type="button" data-post-reset>Show all tutorials</button>
+  </p>
+</section>
+<script src="{{ '/assets/js/post-search.js' | relative_url }}" defer></script>

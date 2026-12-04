@@ -7,14 +7,14 @@ layout: base
     <meta itemprop="position" content="1" />
   </span>
   {%- if page.categories.size > 0 %}
-  <span class="breadcrumb-sep">›</span>
+  <span class="breadcrumb-sep" aria-hidden="true">/</span>
   {% assign first_cat = page.categories | first %}
   <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
     <a itemprop="item" href="{{ '/categories/' | relative_url }}#{{ first_cat | slugify }}"><span itemprop="name">{{ first_cat | capitalize }}</span></a>
     <meta itemprop="position" content="2" />
   </span>
   {%- endif %}
-  <span class="breadcrumb-sep">›</span>
+  <span class="breadcrumb-sep" aria-hidden="true">/</span>
   <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
     <span itemprop="name">{{ page.title | truncate: 60 }}</span>
     <meta itemprop="position" content="3" />
@@ -62,3 +62,20 @@ layout: base
 
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>
+
+{%- if page.previous or page.next %}
+<nav class="post-nav" aria-label="More tutorials">
+  {%- if page.next %}
+  <a class="post-nav__link" href="{{ page.next.url | relative_url }}">
+    <span class="post-nav__label">Newer</span>
+    <span class="post-nav__title">{{ page.next.title | escape }}</span>
+  </a>
+  {%- endif %}
+  {%- if page.previous %}
+  <a class="post-nav__link" href="{{ page.previous.url | relative_url }}">
+    <span class="post-nav__label">Older</span>
+    <span class="post-nav__title">{{ page.previous.title | escape }}</span>
+  </a>
+  {%- endif %}
+</nav>
+{%- endif %}

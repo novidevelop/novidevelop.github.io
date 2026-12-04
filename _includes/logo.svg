@@ -1,0 +1,6 @@
+<svg class="logo" viewBox="0 0 78 24" role="img" aria-label="NOVI" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 22V2l14 20V2" />
+  <circle cx="34" cy="12" r="10" />
+  <path class="logo__v" d="M50 2l9 20 9-20" />
+  <path d="M76 2v20" />
+</svg>

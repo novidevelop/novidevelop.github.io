@@ -4,7 +4,7 @@ title: About
 permalink: /about/
 ---
 
-We are Novi Develop, a team of web scraping enthusiasts passionate about sharing our knowledge and expertise with the
+We are NOVI Develop, a team of web scraping enthusiasts passionate about sharing our knowledge and expertise with the
 community. We believe that access to data is crucial in today's world, and web scraping offers a powerful way to unlock
 that potential.
 

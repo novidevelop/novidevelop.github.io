@@ -18,14 +18,14 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Novi Develop - Scraping Enthusiast
+title: NOVI Develop - Scraping Enthusiast
 tagline: Web scraping with the experts
 author:
   name: Novi Team
   email: novidev.team@gmail.com
 email: novidev.team@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
-  Learn no-code web scraping from the experts at Novi Develop. Master data extraction tools for TikTok, X.com, and more with our step-by-step tutorials and APIs.
+  Learn no-code web scraping from the experts at NOVI Develop. Master data extraction tools for TikTok, X.com, and more with our step-by-step tutorials and APIs.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://novidevelop.github.io"
 domain: "novidevelop.github.io"
@@ -49,9 +49,9 @@ webmaster_verifications:
 theme: minima
 minima:
   nav_pages:
-    - about.markdown
     - tools.markdown
     - categories.markdown
+    - about.markdown
 #remote_theme: jekyll/minima@43f3ed0
 plugins:
   - jekyll-feed
