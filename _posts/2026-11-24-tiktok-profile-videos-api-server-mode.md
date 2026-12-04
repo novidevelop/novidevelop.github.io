@@ -9,8 +9,6 @@ author: Novi Develop
 description: "TikTok Profile Videos API (tiktok-user-api) now runs in server mode. Call GET /posts with a username, userId or profile URL and get the creator's latest videos as JSON. Python and curl examples, 404 and 402 handling, and a sponsored-post checker."
 ---
 
-# TikTok Profile Videos API in Server Mode: A Creator's Latest Posts in One Request
-
 [TikTok Profile Videos API](https://apify.com/novi/tiktok-user-api?fpr=7hce1m) (slug `tiktok-user-api`) returns the latest videos from a TikTok profile. It now has a server mode: send a username to one URL and the videos come back in the response.
 
 That suits the lookups influencer and social tools make all day. Has this creator posted the sponsored video yet? What has @someone posted this week? Is this account active enough to work with? This guide shows the endpoint, a Python client that handles the actor's errors, and a small sponsored-post checker.

@@ -9,8 +9,6 @@ author: Novi Develop
 description: "Apify Server Actors are now GA. Here is when an agent should call a Server Actor, when it should use run-sync-get-dataset-items, and how to handle the 300-second limit for TikTok and X scrapers, with curl and Python examples."
 ---
 
-# Server Actors vs run-sync: Wiring TikTok and X Scrapers into an AI Agent
-
 Apify made Server Actors generally available this month, announced at its first user conference, Run. The pitch, per [VMblog's coverage](https://vmblog.com/news/apify-unveils-new-ai-agent-capabilities-and-server-actors-to-support-growing-demand/), is "a new way to deploy always-ready services" for "AI agent tool calls, real-time applications, and high-frequency data lookups… without starting a new execution for each interaction."
 
 We maintain a handful of TikTok and X scrapers on the Store, and the question we keep getting is whether those should be Server Actors now. Our answer for most of them is no. This post explains why, shows how to call both kinds of Actor from code, and covers the token cleanup you should do after Apify's November incident.

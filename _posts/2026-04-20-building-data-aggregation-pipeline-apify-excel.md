@@ -4,8 +4,6 @@ title: "Building a Data Aggregation Pipeline: Integrating Multiple Apify Runs in
 permalink: /building-data-aggregation-pipeline-apify-excel/
 ---
 
-# Building a Data Aggregation Pipeline: Integrating Multiple Apify Runs into a Single Excel File
-
 When scraping large-scale data via Apify, dividing tasks into independent **Actor runs** is the standard methodology to optimize performance, bypass **pagination limits**, and prevent timeouts. However, the subsequent technical challenge is **data aggregation**—combining disparate **Datasets** into a unified dataset for analysis.
 
 This guide demonstrates how to configure a Python script using the **Apify API** and **Pandas** to automate multiple Fast TikTok Scraper executions, normalize JSON structures, and export the output to an Excel (`.xlsx`) format.

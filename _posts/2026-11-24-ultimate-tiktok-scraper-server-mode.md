@@ -9,8 +9,6 @@ author: Novi Develop
 description: "Ultimate TikTok Scraper now has a server mode. Send any TikTok video, profile, hashtag, music or search URL (or a keyword) to GET /videos and get JSON back. Node.js and curl examples, error handling, and a paste-a-link lookup service."
 ---
 
-# Ultimate TikTok Scraper in Server Mode: One GET Endpoint for Any TikTok URL
-
 [Ultimate TikTok Scraper](https://apify.com/novi/tiktok-scraper-ultimate?fpr=7hce1m) takes almost any TikTok link and figures out what it points to: a single video, a profile, a hashtag, a sound, a search page, or the trending feed. It now runs in server mode too, which makes it a good backend for anything where a user pastes a link and expects data back right away.
 
 This post shows the endpoint, a Node.js client that handles each error the server returns, and a small lookup service you can put behind a Slack command, a browser extension, or an agent tool.

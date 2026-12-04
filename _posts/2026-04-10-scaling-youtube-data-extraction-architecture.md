@@ -4,8 +4,6 @@ title: "Scaling YouTube Data Extraction: Architecture for 200k+ Channels/Day"
 permalink: /scaling-youtube-data-extraction-architecture/
 ---
 
-# Scaling YouTube Data Extraction: Architecture for 200k+ Channels/Day
-
 You need to track 200,000 YouTube channels daily. Relying on the official **YouTube Data API v3** will exhaust your daily quota limits almost immediately. Falling back to **yt-dlp** at this volume guarantees CAPTCHA blocks, and spinning up **Playwright** or **Puppeteer** instances for DOM rendering will crush your compute infrastructure before you reach 10% of your target throughput.
 
 To achieve this scale, you must abandon heavy browser automation, optimize your target payloads, and build a distributed pipeline centered on delta detection and internal API endpoints. Here is the technical architecture to make it happen.

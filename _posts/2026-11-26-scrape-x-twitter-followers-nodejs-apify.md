@@ -9,8 +9,6 @@ author: Novi Develop
 description: "Call Twitter X.com Followers & Following Scraper from Node.js with apify-client: server-side filters, a hard cost cap, merging several source accounts into one CSV, and slimming rows with customMapFunction."
 ---
 
-# Scrape X (Twitter) Followers and Following Lists from Node.js: Filters, Budgets and a Clean CSV
-
 [Twitter X.com Followers & Following Scraper](https://apify.com/xtdata/twitter-x-followers-following-scraper?fpr=7hce1m) is a new Apify actor that returns the followers and/or the following list of public X accounts as full profile objects. It doesn't need an X login or developer account, and it filters on the server, so rows you don't want are never delivered or billed.
 
 This guide calls it from Node.js. By the end you'll have a script that takes a few source accounts, pulls their followers with filters and a hard cost limit, merges the results per user, and writes a CSV you can import into a CRM.

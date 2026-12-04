@@ -9,8 +9,6 @@ author: Novi Develop
 description: "Advanced Search TikTok API now runs in server mode. Call GET or POST /search, get TikTok videos for up to 10 keywords back in the response, and handle meta.partial, charge limits and customMapFunction from Python and curl."
 ---
 
-# Advanced Search TikTok API in Server Mode: Multi-Keyword Search Over One HTTP Call
-
 In yesterday's post on [Server Actors vs run-sync](/apify/server-actors-vs-run-sync-tiktok-x-agent/) we said our TikTok scrapers would stay batch Actors for now. That didn't last long: three of them now also run in server mode, and this post covers the first, [Advanced Search TikTok API](https://apify.com/novi/advanced-search-tiktok-api?fpr=7hce1m). The batch run works exactly as before, so server mode is just a second way to call the same actor.
 
 This guide covers the endpoints, a curl and Python client that handles the actor's edge cases, and a small keyword monitor you can drop into a backend or hand to an agent.

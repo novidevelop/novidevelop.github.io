@@ -6,8 +6,6 @@ description: "Complete Python guide to scraping Twitter/X.com data using Apify's
 categories: [Python, Scraping]
 ---
 
-# Using Twitter X Scraper with Python
-
 The **Twitter X Scraper** is a powerful tool for extracting data from Twitter (now X.com). This guide walks you through setting up and using it with Python.
 
 ---
