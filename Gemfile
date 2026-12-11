@@ -8,6 +8,8 @@ source "https://rubygems.org"
 # This will help ensure the proper Jekyll version is running.
 # Happy Jekylling!
 gem "jekyll", "~> 4.4.1"
+# Ruby 3.4+ no longer ships bigdecimal as a default gem; liquid 4.0.x requires it.
+gem "bigdecimal"
 # This is the default theme for new Jekyll sites. You may change this to anything you like.
 
 gem "minima", github: "jekyll/minima", ref: "43f3ed0"
