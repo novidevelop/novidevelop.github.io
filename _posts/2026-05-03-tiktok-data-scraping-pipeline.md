@@ -83,6 +83,7 @@ Modern pipelines orchestrate tasks via GitHub Actions or specialized engines lik
 ### Python Implementation via Apify-Client
 
 ```python
+# pip install "apify-client>=3"
 from apify_client import ApifyClient
 import json
 
@@ -102,7 +103,7 @@ actor_call = client.actor("novi/tiktok-scraper-ultimate").call(run_input=run_inp
 
 # Iterate through the resulting dataset
 if actor_call is not None:
-    dataset_id = actor_call.get("defaultDatasetId")
+    dataset_id = actor_call.default_dataset_id
     for item in client.dataset(dataset_id).iterate_items():
         # Pipeline hands off to normalization and ingestion logic
         process_payload(item)

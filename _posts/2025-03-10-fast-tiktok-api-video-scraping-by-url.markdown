@@ -79,6 +79,7 @@ Notice that parameters like `region`, `keyword`, `sortType`, and `publishTime` a
 To truly automate this, you can run the extraction from a Python script using the `apify-client` library. This snippet demonstrates how to submit a list of URLs and extract their view counts and download links (without watermarks).
 
 ```python
+# pip install "apify-client>=3"
 from apify_client import ApifyClient
 
 # Start your client
@@ -99,7 +100,7 @@ print("Running Fast TikTok API...")
 run = client.actor("novi/fast-tiktok-api").call(run_input=run_input)
 
 # Fetch the results
-results = client.dataset(run["defaultDatasetId"]).list_items().items
+results = client.dataset(run.default_dataset_id).list_items().items
 
 # Process the extracted data
 for video in results:

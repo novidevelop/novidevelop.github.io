@@ -154,6 +154,7 @@ Two behaviours from `docs/proxy-server.md` that matter in real code. It only ret
 The list includes a per-site test. For TikTok, 52 of the 225 HTTPS-capable proxies tested got a normal page from one request in that run, and Amazon was 0 of 277. That's fine for testing a parser. It falls apart for a job that has to deliver every profile on a schedule. For TikTok and X data we call [Ultimate TikTok Scraper](https://apify.com/novi/tiktok-scraper-ultimate?fpr=7hce1m) or the [X.com Twitter API Scraper](https://apify.com/xtdata/twitter-x-scraper?fpr=7hce1m) from `apify-client` and don't handle proxies at all:
 
 ```python
+# pip install "apify-client>=3"
 from apify_client import ApifyClient
 
 client = ApifyClient("<APIFY_TOKEN>")
@@ -162,7 +163,7 @@ run = client.actor("novi/tiktok-scraper-ultimate").call(run_input={
     "maxItems": 30,
     "outputFormat": "clean",
 })
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item.get("url"), item.get("views"), item.get("text", "")[:60])
 ```
 

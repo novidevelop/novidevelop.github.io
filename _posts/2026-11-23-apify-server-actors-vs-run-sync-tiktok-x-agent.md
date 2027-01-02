@@ -103,6 +103,9 @@ The endpoint waits at most 300 seconds, and the docs say: "If the Actor run exce
 When you get a 408, switch to the async flow: start a run, wait for it to finish, then read the dataset. The [apify-client](https://docs.apify.com/api/client/python/) Python library handles most of this:
 
 ```python
+from datetime import timedelta
+
+# pip install "apify-client>=3"
 from apify_client import ApifyClient
 
 client = ApifyClient(os.environ["APIFY_TOKEN"])
@@ -120,11 +123,11 @@ def search_tiktok(run_input: dict) -> list[dict]:
 
     # Too slow for run-sync. Start an async run and poll it.
     run = client.actor("novi/advanced-search-tiktok-api").start(run_input=run_input)
-    run = client.run(run["id"]).wait_for_finish(wait_secs=1800)
-    if run["status"] != "SUCCEEDED":
-        raise RuntimeError(f"Run {run['id']} ended with {run['status']}")
+    run = client.run(run.id).wait_for_finish(wait_duration=timedelta(seconds=1800))
+    if run.status != "SUCCEEDED":
+        raise RuntimeError(f"Run {run.id} ended with {run.status}")
 
-    return list(client.dataset(run["defaultDatasetId"]).iterate_items())
+    return list(client.dataset(run.default_dataset_id).iterate_items())
 ```
 
 A 408 means the HTTP request gave up. Nothing in it says the first run was cancelled, so you could end up paying for two runs. If you already know a job is big, skip run-sync and call `start()` directly. We use run-sync for interactive lookups and go straight to async for anything we'd schedule.

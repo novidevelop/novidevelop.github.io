@@ -63,6 +63,7 @@ The scraper is optimized for performance and minimal memory consumption. You int
 #### Python Code Sample
 
 ```python
+# pip install "apify-client>=3"
 from apify_client import ApifyClient
 
 # Initialize the ApifyClient with your Apify API token
@@ -81,8 +82,8 @@ run_input = {
 run = client.actor("novi/tiktok-shop-scraper").call(run_input=run_input)
 
 # Fetch and print Actor results from the run's dataset (if there are any)
-print("💾 Check your data here: https://console.apify.com/storage/datasets/" + run["defaultDatasetId"])
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+print("💾 Check your data here: https://console.apify.com/storage/datasets/" + run.default_dataset_id)
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item)
 
 ```

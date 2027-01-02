@@ -46,7 +46,7 @@ You can use the **TikTok Comment Scraper** to automatically download thousands o
 ### Install the libraries:
 
 ```bash
-pip install apify-client pandas
+pip install "apify-client>=3" pandas
 ```
 
 ### Complete Python Script:
@@ -80,7 +80,7 @@ print("Starting TikTok Comment Scraper...")
 try:
     # 3. Run the Actor and wait for it to finish
     run = client.actor(actor_id).call(run_input=run_input)
-    dataset_id = run.get("defaultDatasetId")
+    dataset_id = run.default_dataset_id
     
     if dataset_id:
         print(f"Success! Dataset ID: {dataset_id}")

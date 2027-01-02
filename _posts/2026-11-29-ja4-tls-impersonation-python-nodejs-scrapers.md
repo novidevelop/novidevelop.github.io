@@ -256,7 +256,7 @@ Verified locally, `https://tls.peet.ws/api/all` resolved on the `curl_cffi` tier
 
 Even with identical BoringSSL JA4 hashes, Cloudflare [JA4 Signals](https://blog.cloudflare.com/ja4-signals/) correlates fingerprints across its global network using metrics like `browser_ratio_1h` and `cache_ratio_1h`. Firing thousands of HTML-only GET requests per hour from one ASN triggers behavioral scoring regardless of TLS accuracy. And because FoxIO notes JA4 signatures shift about once a year when TLS stacks update while browser versions increment much faster, custom scrapers against platforms like TikTok or X demand constant profile updates, proxy hygiene, and anti-bot tuning.
 
-When your pipeline needs clean social data without maintaining TLS clients or headless Chromium pools, call managed Apify actors directly from Python (`pip install apify-client`):
+When your pipeline needs clean social data without maintaining TLS clients or headless Chromium pools, call managed Apify actors directly from Python (`pip install "apify-client>=3"`):
 
 ```python
 import os
@@ -273,7 +273,7 @@ run = client.actor("novi/tiktok-scraper-ultimate").call(
     }
 )
 
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item.get("id"), item.get("desc", "")[:80])
 ```
 

@@ -17,10 +17,10 @@ Standardizing the environment minimizes runtime errors. Keep your API token out 
 Execute the following command in your terminal to install the required dependencies:
 
 ```bash
-pip install pandas apify openpyxl
+pip install pandas "apify-client>=3" openpyxl
 ```
 
-* **`apify`**: The official SDK for communicating with the Apify REST API.
+* **`apify-client`**: The official client for communicating with the Apify REST API.
 * **`pandas`**: The core library for data analysis and DataFrame manipulation.
 * **`openpyxl`**: The I/O engine enabling Pandas to write data to Excel formats.
 
@@ -60,8 +60,8 @@ for query in queries:
     
     try:
         run = client.actor(ACTOR_ID).call(run_input=run_input)
-        dataset_ids.append((query, run['defaultDatasetId']))
-        print(f"  → Dataset ID: {run['defaultDatasetId']}")
+        dataset_ids.append((query, run.default_dataset_id))
+        print(f"  → Dataset ID: {run.default_dataset_id}")
     except Exception as e:
         print(f"  ✗ Actor error ({query}): {e}")
 ```
@@ -118,7 +118,7 @@ except Exception as e:
 Below is the fully optimized script, including directory structure handling and basic error logging.
 
 ```python
-# Prerequisites: pip install pandas apify openpyxl
+# Prerequisites: pip install pandas "apify-client>=3" openpyxl
 
 import pandas as pd
 from apify_client import ApifyClient
@@ -138,8 +138,8 @@ for query in queries:
     print(f"Triggering Run: query='{query}'...")
     try:
         run = client.actor(ACTOR_ID).call(run_input={"type": "SEARCH", "keyword": query, "limit": 10})
-        dataset_ids.append((query, run['defaultDatasetId']))
-        print(f"  → Dataset ID: {run['defaultDatasetId']}")
+        dataset_ids.append((query, run.default_dataset_id))
+        print(f"  → Dataset ID: {run.default_dataset_id}")
     except Exception as e:
         print(f"  ✗ Actor error ({query}): {e}")
 

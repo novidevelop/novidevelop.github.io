@@ -25,7 +25,7 @@ Before you start, ensure you have:
 Install the required Python library:
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 ```
 
 ---
@@ -80,7 +80,7 @@ try:
     run = client.actor(actor_id).call(run_input=input_data)
     
     # Fetch the results from the actor's default dataset
-    dataset_id = run.get("defaultDatasetId")
+    dataset_id = run.default_dataset_id
     if dataset_id:
         print(f"Scraping successful! Dataset ID: {dataset_id}")
         results = client.dataset(dataset_id).list_items().items

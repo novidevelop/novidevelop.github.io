@@ -45,6 +45,7 @@ TikTok's trending landscape.
 ### Example Usage
 
 ```python
+# pip install "apify-client>=3"
 from apify_client import ApifyClient
 from collections import Counter
 
@@ -59,7 +60,7 @@ run = client.actor("novi/fast-tiktok-api").call(run_input={
 })
 
 # Get the results from the dataset
-items = client.dataset(run["defaultDatasetId"]).list_items().items
+items = client.dataset(run.default_dataset_id).list_items().items
 
 # Analyze: Find the most common hashtags among trending videos
 all_hashtags = []

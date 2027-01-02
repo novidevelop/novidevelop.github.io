@@ -22,7 +22,7 @@ This article provides a comprehensive guide on how to use the Apify Client for v
 Before diving into the functionalities, let's install the official Apify Client for Python. You can easily install it using `pip` (making sure to use `apify-client`, not just `apify`):
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 ```
 
 ### Initializing the Client
@@ -57,7 +57,7 @@ run_input = {
 # Start the actor and wait for it to finish gracefully
 print("Starting the fast-tiktok-api actor...")
 actor_run = client.actor(actor_id).call(run_input=run_input)
-print(f"Actor run finished! Run ID: {actor_run['id']}")
+print(f"Actor run finished! Run ID: {actor_run.id}")
 ```
 
 ### Accessing Datasets
@@ -66,7 +66,7 @@ Datasets are structured collections of data extracted during actor runs (often s
 
 ```python
 # Access the default dataset associated with the actor run we just executed
-dataset_id = actor_run.get("defaultDatasetId")
+dataset_id = actor_run.default_dataset_id
 
 if dataset_id:
     # Fetch the items from the dataset
